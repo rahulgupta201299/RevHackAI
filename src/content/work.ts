@@ -36,7 +36,7 @@ export const projectCategories: { id: ProjectCategory | 'all'; label: string }[]
   { id: 'banking', label: 'Banking' },
   { id: 'interiors', label: 'Interiors & real estate' },
   { id: 'creative', label: 'Arts & creative' },
-  { id: 'agency', label: 'PR & agencies' },
+  { id: 'agency', label: 'Service & agency' },
   { id: 'media', label: 'Books, media & AI' },
 ];
 
