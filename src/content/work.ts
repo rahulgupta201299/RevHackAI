@@ -1,3 +1,7 @@
+import alisaBook from '@/assets/previews/alisa-book.webp';
+import alisaHome from '@/assets/previews/alisa-home.webp';
+import alisaSectors from '@/assets/previews/alisa-sectors.webp';
+import alisaServices from '@/assets/previews/alisa-services.webp';
 import arcanumBook from '@/assets/previews/arcanum.webp';
 import arcanumHall from '@/assets/previews/arcanum-hall.webp';
 import arcanumLanding from '@/assets/previews/arcanum-landing.webp';
@@ -8,6 +12,10 @@ import emberKitchen from '@/assets/previews/ember-kitchen.webp';
 import emberLiving from '@/assets/previews/ember-living.webp';
 import kilnFull from '@/assets/previews/kiln-full.webp';
 import medraFull from '@/assets/previews/medra-full.webp';
+import viniAi from '@/assets/previews/vini-ai.webp';
+import viniCourses from '@/assets/previews/vini-courses.webp';
+import viniHome from '@/assets/previews/vini-home.webp';
+import viniRankers from '@/assets/previews/vini-rankers.webp';
 import zanaFull from '@/assets/previews/zana-full.webp';
 import type { LiveDemo, Project, ProjectCategory } from './types';
 
@@ -23,10 +31,12 @@ import type { LiveDemo, Project, ProjectCategory } from './types';
 export const projectCategories: { id: ProjectCategory | 'all'; label: string }[] = [
   { id: 'all', label: 'All work' },
   { id: 'ecommerce', label: 'E-commerce & retail' },
+  { id: 'education', label: 'Education & ed-tech' },
   { id: 'financial', label: 'Financial services' },
   { id: 'banking', label: 'Banking' },
   { id: 'interiors', label: 'Interiors & real estate' },
   { id: 'creative', label: 'Arts & creative' },
+  { id: 'agency', label: 'PR & agencies' },
   { id: 'media', label: 'Books, media & AI' },
 ];
 
@@ -42,6 +52,44 @@ export const projects: Project[] = [
     url: 'https://www.zanamotorcycles.com/',
     highlight: { value: '₹1Cr+', label: 'revenue processed through the store' },
     preview: { type: 'scroll', image: zanaFull, alt: 'Zana Motorcycles storefront' },
+  },
+  {
+    slug: 'vini-ias',
+    name: 'VINI IAS',
+    category: 'education',
+    kind: 'Ed-tech platform · built end to end & shipped',
+    description:
+      'Designed, built and launched end to end: a learning platform for UPSC, BPSC and State PCS aspirants with a live and recorded course catalogue, Razorpay checkout, test series, current affairs and notes in Hindi and English, an admin panel to run courses and content, SEO, AEO and GEO for Google and AI answers — and विनीAI, an AI study companion that solves doubts by text, voice or photo.',
+    deliverables: [
+      'End-to-end build & launch',
+      'Razorpay payments',
+      'Admin panel',
+      'SEO · AEO · GEO',
+      'विनीAI doubt solver',
+    ],
+    url: 'https://www.viniias.com/',
+    highlight: { value: '10L+', label: 'hours of live learning on the platform' },
+    preview: {
+      type: 'slides',
+      slides: [
+        { image: viniHome, caption: 'Home & free resources', alt: 'VINI IAS home page' },
+        {
+          image: viniCourses,
+          caption: 'Course catalogue',
+          alt: 'VINI IAS popular courses with prices and offers',
+        },
+        {
+          image: viniRankers,
+          caption: 'Results & toppers',
+          alt: 'VINI IAS top rankers and results section',
+        },
+        {
+          image: viniAi,
+          caption: 'विनीAI study companion',
+          alt: 'VINI AI ask-doubt assistant screen',
+        },
+      ],
+    },
   },
   {
     slug: 'arcanum',
@@ -130,6 +178,43 @@ export const projects: Project[] = [
     deliverables: ['Interactive 3D hero', 'Room booking pages', 'Artist roster & profiles'],
     url: 'https://kiln-artist-studio.vercel.app/',
     preview: { type: 'scroll', image: kilnFull, alt: 'KILN Collective website' },
+  },
+  {
+    slug: 'alisa-pr',
+    name: 'ALISA PR',
+    category: 'agency',
+    kind: 'Agency website · Dubai',
+    description:
+      'Website for a founder-led PR and digital-marketing agency in Dubai: service and sector pages, a press room, client stories, an insights blog and a self-serve booking flow that sends a Google Calendar invite with a Meet link — built for SEO, AEO and GEO so the agency shows up on Google and in AI answers.',
+    deliverables: [
+      'Service & sector pages',
+      'Call booking with Meet invites',
+      'Press room & blog',
+      'SEO · AEO · GEO',
+    ],
+    url: 'https://www.alisapr.com/',
+    highlight: { value: '70+', label: 'brands represented by the agency' },
+    preview: {
+      type: 'slides',
+      slides: [
+        { image: alisaHome, caption: 'Founder-led home page', alt: 'ALISA PR home page hero' },
+        {
+          image: alisaServices,
+          caption: 'PR & growth services',
+          alt: 'ALISA PR services section',
+        },
+        {
+          image: alisaSectors,
+          caption: 'Specialist sectors',
+          alt: 'ALISA PR specialist sectors with client brands',
+        },
+        {
+          image: alisaBook,
+          caption: 'Book a free consultation',
+          alt: 'ALISA PR consultation booking calendar',
+        },
+      ],
+    },
   },
   {
     slug: 'medra',

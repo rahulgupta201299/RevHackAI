@@ -27,7 +27,8 @@ export default function ProcessSteps({ steps = process }) {
               sx={{
                 height: '100%',
                 transformOrigin: '0 50%',
-                background: 'linear-gradient(90deg, var(--mui-palette-chart-secondary), var(--mui-palette-secondary-main))',
+                background:
+                  'linear-gradient(90deg, var(--mui-palette-chart-secondary), var(--mui-palette-secondary-main))',
               }}
             />
           </Box>

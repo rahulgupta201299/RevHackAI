@@ -27,7 +27,9 @@ export default function HumanPortrait({ dark }: { dark: boolean }) {
       renderer = new WebGLRenderer({ alpha: true, antialias: true });
     } catch {
       Object.assign(element.style, {
-        backgroundImage: darkRef.current ? 'url(/hero-cyber-male.webp)' : 'url(/hero-cyber-male-light.webp)',
+        backgroundImage: darkRef.current
+          ? 'url(/hero-cyber-male.webp)'
+          : 'url(/hero-cyber-male-light.webp)',
         backgroundRepeat: 'no-repeat',
         backgroundSize: 'auto 100%',
         backgroundPosition: 'right top',
@@ -87,7 +89,9 @@ export default function HumanPortrait({ dark }: { dark: boolean }) {
     });
     const portrait = new Mesh(new PlaneGeometry(1, 1, 48, 48), material);
     scene.add(portrait);
-    const setTheme = (isDark: boolean) => { material.uniforms.isDark.value = isDark ? 1 : 0; };
+    const setTheme = (isDark: boolean) => {
+      material.uniforms.isDark.value = isDark ? 1 : 0;
+    };
     theme.current = setTheme;
 
     const resize = () => {
@@ -120,7 +124,11 @@ export default function HumanPortrait({ dark }: { dark: boolean }) {
     let frame = 0;
     const render = (time: number) => {
       const motion = reducedMotion.matches ? 0 : 1;
-      portrait.rotation.y = MathUtils.lerp(portrait.rotation.y, motion * (pointer.x * 0.12 + Math.sin(time * 0.0004) * 0.025), 0.04);
+      portrait.rotation.y = MathUtils.lerp(
+        portrait.rotation.y,
+        motion * (pointer.x * 0.12 + Math.sin(time * 0.0004) * 0.025),
+        0.04,
+      );
       portrait.rotation.x = MathUtils.lerp(portrait.rotation.x, motion * pointer.y * -0.06, 0.04);
       renderer.render(scene, camera);
       frame = requestAnimationFrame(render);
@@ -145,9 +153,17 @@ export default function HumanPortrait({ dark }: { dark: boolean }) {
     darkRef.current = dark;
     theme.current?.(dark);
     if (!theme.current && host.current) {
-      host.current.style.backgroundImage = dark ? 'url(/hero-cyber-male.webp)' : 'url(/hero-cyber-male-light.webp)';
+      host.current.style.backgroundImage = dark
+        ? 'url(/hero-cyber-male.webp)'
+        : 'url(/hero-cyber-male-light.webp)';
     }
   }, [dark]);
 
-  return <div ref={host} aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }} />;
+  return (
+    <div
+      ref={host}
+      aria-hidden="true"
+      style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
+    />
+  );
 }

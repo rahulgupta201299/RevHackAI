@@ -83,7 +83,14 @@ export interface SeniorCard {
 }
 
 export type ProjectCategory =
-  'ecommerce' | 'financial' | 'banking' | 'interiors' | 'creative' | 'media';
+  | 'ecommerce'
+  | 'education'
+  | 'financial'
+  | 'banking'
+  | 'interiors'
+  | 'creative'
+  | 'agency'
+  | 'media';
 
 export type ProjectPreview =
   /** A tall full-page screenshot that scrolls inside a browser frame. */

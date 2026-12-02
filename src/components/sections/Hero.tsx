@@ -37,7 +37,9 @@ export default function Hero() {
       })}
     >
       <HumanPortrait dark={dark} />
-      <Container sx={{ pt: { xs: 29, sm: 34, md: 10 }, pb: { xs: 6, md: 10 }, position: 'relative' }}>
+      <Container
+        sx={{ pt: { xs: 29, sm: 34, md: 10 }, pb: { xs: 6, md: 10 }, position: 'relative' }}
+      >
         <Box sx={{ maxWidth: { xs: 520, md: 550 } }}>
           <Typography
             variant="overline"
